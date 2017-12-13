@@ -1,6 +1,6 @@
 Welcome to the Atheros_CSI_tool WiKi. The Wiki is still under construction and I will keep updating this website.
 
-# Getting Started
+## Getting Started
 * Getting started with Atheros CSI tool
     * Install Atheros CSI tool
         * OpenWRT version
@@ -10,5 +10,5 @@ Welcome to the Atheros_CSI_tool WiKi. The Wiki is still under construction and I
         * Broadcast mode
         * Monitor-Injection mode
     * Interpret CSI
-# Understanding collected CSIs     
+## Understanding collected CSIs     
 * CSI errors
