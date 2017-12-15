@@ -24,4 +24,56 @@ If your devices has already been flashed with OpenWRT, you can use the WebUI pro
 ### Install by compiling the source code
 We have released all the source code in [Github](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src). You can compile our modified OpenWRT system. After the compilation, you will get the firmware for your device. Follow the steps described above, you can get your device capable of extracting CSI. 
 
-The detailed steps about how to compile our modified OpenWRT system, please refer to our [user guide](http://pdcc.ntu.edu.sg/wands/Atheros/document/Atheros-CSI-Tool-User-Guide(OpenWrt).pdf).
+Next, I will introduce how to compile our modified OpenWRT system. Before stating to build, we need to install some necessary packages by:
+
+    $ sudo apt-get update
+    $ sudo apt-get install sudo apt-get install git python sed wget cvs subversion git-core coreutils unzip texi2html  
+    texinfo docbook-utils gawk python-pysqlite2 diffstat help2man make gcc g++ build-essential g++ desktop-fileutils     
+    chrpath flex libncurses5 libncurses5-dev zlib1g-dev pkg-config gettext libxml-simple-perl guile-1.8 cmake libssl-dev 
+    xsltproc fastjar mercurial pngcrush imagemagick tcl binutils bzip2 perl grep diffutils openjdk-7-jdk zlib1g zlib1g-dbg 
+    zlib1g-dev zlib-bin zlibc zlib-gst ccache distcc gcc-multilib g++-multilib bin86 libtool
+
+Then, we can start to build the OpenWRT system. To begin with, you must operate as a normal user: (**NOT ROOT**). First of all, use git to download the source code:
+
+    $ git clone https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src.git
+
+This create a directory "openwrt", which is the OpenWrt build directory. Please note that in order to avoid the error like “cannot find the file” showing up, you’d better git the source code to **/home/$(username)** directory, and we will take this path as default for all later commands. Enter folder containing the source code:
+
+    $ cd ~/Atheros_CSI_tool_OpenWRT_src
+
+Update feeds of OpenWrt by the following commands: 
+
+    $ ./scripts/feeds update -a
+    $ ./scripts/feeds install -a
+
+Now, you are ready to configure OpenWrt. You can use the pseudo-graphical configuration to choose which components to include in your system. Type the following command and enter the configuration mode:
+
+    $ make menuconfig
+
+The GUI is as shown in following figure
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/menuconfig.png)
+
+You can use the default setting and Exit this configuration. We also want to note here that, in the default configuration, we select the target profile for all drivers (as shown by the following figure), which means that we will build the firmware for all devices (including your device and all other supported devices). 
+ 
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/targetProfile.png)
+
+You can accelerate the building process by selecting the target profile as your device. For example, I am using TP-Link 4300, then my configuration will be as follows:
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/targetProfile1.png)
+
+Now, we only build the firmware for our own device. Exit and our configuration will be saved into .config file.
+
+Let's build this system by:
+
+    $ make
+
+The first build takes few hours. On the multicore machine, you can use the make's –j option to speed up the building procedure. If you want to see what is going on during the building procedure, or you want to see an error detail, you can use the environment variable V:
+   
+    $ make V=s
+
+When the compilation is over, you will find the system images in the **~/Atheros_CSI_tool_OpenWRT_src/bin/ar71xx** directory. You can get more information about building OpenWrt image on this [site](https://wiki.openwrt.org/doc/howto/build). 
+
+
+
+
