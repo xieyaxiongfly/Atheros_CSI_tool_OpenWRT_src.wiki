@@ -72,7 +72,7 @@ The first build takes few hours. On the multicore machine, you can use the make'
    
     $ make V=s
 
-When the compilation is over, you will find the system images in the **~/Atheros_CSI_tool_OpenWRT_src/bin/ar71xx** directory. You can get more information about building OpenWrt image on this [site](https://wiki.openwrt.org/doc/howto/build).
+When the compilation is over, you will find the system images in the **~/Atheros_CSI_tool_OpenWRT_src/bin/ar71xx** directory. You can get more information about building OpenWrt firmware on this [site](https://wiki.openwrt.org/doc/howto/build).
 
 The final step is to follow the aforementioned steps to flash our compiled firmware into your device. After the installation, you can check whether our CSI tool is available on your device by:
 
