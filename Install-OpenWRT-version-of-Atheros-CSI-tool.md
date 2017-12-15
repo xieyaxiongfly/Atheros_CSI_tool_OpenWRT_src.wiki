@@ -72,8 +72,17 @@ The first build takes few hours. On the multicore machine, you can use the make'
    
     $ make V=s
 
-When the compilation is over, you will find the system images in the **~/Atheros_CSI_tool_OpenWRT_src/bin/ar71xx** directory. You can get more information about building OpenWrt image on this [site](https://wiki.openwrt.org/doc/howto/build). 
+When the compilation is over, you will find the system images in the **~/Atheros_CSI_tool_OpenWRT_src/bin/ar71xx** directory. You can get more information about building OpenWrt image on this [site](https://wiki.openwrt.org/doc/howto/build).
 
+The final step is to follow the aforementioned steps to flash our compiled firmware into your device. After the installation, you can check whether our CSI tool is available on your device by:
+
+    $ lsmod | grep 'ar9003_csi' 
+
+This kernel module “ar9003_csi” is crucial for CSI collection because it helps create CSI-detectable packets on the transmitter, and obtain CSI data on the receiver. If you get the message like this: 
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/CSI_module.png)
+
+Congratulations! Now you have got the CSI-available version of OpenWrt.
 
 
 
