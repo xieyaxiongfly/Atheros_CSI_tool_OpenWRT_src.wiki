@@ -14,4 +14,5 @@ More specifically, there are two firmware under one name:
 * xxxx-squashfs-factory.bin --- it is used when you want to upgrade from the origin system to OpenWRT in the first time.
 * xxxx-squashfs-sysupgrade.bin --- it is used when your deivces has already been flashed with OpenWRT and you want to update the system running on it. 
 
-There are several methods to flash the downloaded firmware to your device. If your device runs the system provided by the vendors, I strongly recommend you to use the web browser. First of all, connect your PC with the router LAN port via ethernet cable.![Ports configurations of a typical Wi-Fi router](http://pdcc.ntu.edu.sg/wands/Atheros/images/Wi-Fi router.jpg)
+There are several methods to flash the downloaded firmware to your device. If your device runs the system provided by the vendors, I strongly recommend you to use the web browser. First of all, connect your PC with the router LAN port via ethernet cable. If you are not familiar with the ports configuration of Wi-Fi router, please refer to the following figure.
+[Ports configurations of a typical Wi-Fi router](http://pdcc.ntu.edu.sg/wands/Atheros/images/Wi-Firouter.jpg)
