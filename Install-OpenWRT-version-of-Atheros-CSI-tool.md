@@ -7,4 +7,11 @@ One more thing you need to make sure about is that the Wi-Fi NIC cards of your h
 
 We also confirmed that some versions of Atheros 802.11ac Wi-Fi SoC are also compatible with Atheros CSI tool. We have confirmed that QCA9558 works. We want to note here that: 1, those 802.11ac SoCs must work in 802.11n mode to extract CSI; 2, not all of 802.11ac SoC are compatible with our tool. The rational underneath is that only those 802.11ac SoCs that use ath9k driver in 802.11n mode, is compatible with our tool.
 
- 
+## Install OpenWRT
+To install OpenWRT on your device, you need the system firmware. The easiest way to obtain the firmware is to download from here. In this Github folder, you will find many firmware with different names. From this name you can tell which kind of hardware it should be installed on. Just find the one for your own device and download it. 
+
+More specifically, there are two firmware under one name:
+* xxxx-squashfs-factory.bin --- it is used when you want to upgrade from the origin system to OpenWRT in the first time.
+* xxxx-squashfs-sysupgrade.bin --- it is used when your deivces has already been flashed with OpenWRT and you want to update the system running on it. 
+
+There are several methods to flash the downloaded firmware to your device. If your device runs the system provided by the vendors, I strongly recommend you to use the web browser. First of all, connect your PC with the router LAN port via ethernet cable.![Ports configurations of a typical Wi-Fi router](http://pdcc.ntu.edu.sg/wands/Atheros/images/Wi-Fi router.jpg)
