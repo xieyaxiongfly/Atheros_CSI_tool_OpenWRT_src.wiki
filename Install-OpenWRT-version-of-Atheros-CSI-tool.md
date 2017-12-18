@@ -46,6 +46,11 @@ Update feeds of OpenWrt by the following commands:
     $ ./scripts/feeds update -a
     $ ./scripts/feeds install -a
 
+If you got error "bash: ./scripts/feeds: Permission denied" when running above commands, add exectuable to all .sh file and feeds by:
+
+    $ find . -name "*.sh" -exec chmod +x {} \;
+    $ chmod +x scripts/feeds
+
 Now, you are ready to configure OpenWrt. You can use the pseudo-graphical configuration to choose which components to include in your system. Type the following command and enter the configuration mode:
 
     $ make menuconfig
