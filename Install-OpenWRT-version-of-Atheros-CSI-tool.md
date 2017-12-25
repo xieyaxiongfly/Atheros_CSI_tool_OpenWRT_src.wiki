@@ -1,4 +1,4 @@
-## Hardware requirements
+# Hardware requirements
 To install OpenWRT version of Atheros CSI tool, you must have a device that runs OpenWRT system. [OpenWRT](https://openwrt.org/) is an open source project for embedded operating system based on Linux, primarily used on embedded devices to route network traffic ([Wikipedia](https://en.wikipedia.org/wiki/OpenWrt)). 
 
 Most Wi-Fi routers we use in our daily life can be reflashed with OpenWRT system, although its original system is provided by different vendors. To check whether your hardware is compatible with OpenWRT, please check the [TableOfHardware](https://wiki.openwrt.org/toh/start).
@@ -7,9 +7,9 @@ One more thing you need to make sure about is that the Wi-Fi NIC cards of your h
 
 We also confirmed that some versions of Atheros 802.11ac Wi-Fi SoC are also compatible with Atheros CSI tool. We have confirmed that QCA9558 works. We want to note here that: 1, those 802.11ac SoCs must work in 802.11n mode to extract CSI; 2, not all of 802.11ac SoC are compatible with our tool. The rational underneath is that only those 802.11ac SoCs that use ath9k driver in 802.11n mode, is compatible with our tool.
 
-## Install OpenWRT
+# Install OpenWRT
 
-### Install from binary firmware
+## Install from binary firmware
 To install OpenWRT on your device, you need the system firmware. The easiest way to obtain the firmware is to download from here. In this Github folder, you will find many firmware with different names. From this name you can tell which kind of hardware it should be installed on. Just find the one for your own device and download it. 
 
 More specifically, there are two firmware under one name:
@@ -21,10 +21,11 @@ There are several methods to flash the downloaded firmware to your device. If yo
 
 If your devices has already been flashed with OpenWRT, you can use the WebUI provided by OpenWRT called [Luci](https://wiki.openwrt.org/doc/techref/luci) to upgrade the firmware. Other method is not covered by this tutorial. You can find them [here](https://wiki.openwrt.org/doc/howto/generic.flashing).
 
-### Install by compiling the source code
+## Install by compiling the source code
 We have released all the source code in [Github](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src). You can compile our modified OpenWRT system. After the compilation, you will get the firmware for your device. Follow the steps described above, you can get your device capable of extracting CSI. 
 
-Next, I will introduce how to compile our modified OpenWRT system. Before stating to build, we need to install some necessary packages by:
+### Prepare
+This section introduces how to compile our modified OpenWRT system. Before stating to build, we need to install some necessary packages by:
 
     $ sudo apt-get update
     $ sudo apt-get install sudo apt-get install git python sed wget cvs subversion git-core coreutils unzip texi2html  
@@ -33,6 +34,7 @@ Next, I will introduce how to compile our modified OpenWRT system. Before statin
     xsltproc fastjar mercurial pngcrush imagemagick tcl binutils bzip2 perl grep diffutils openjdk-7-jdk zlib1g zlib1g-dbg 
     zlib1g-dev zlib-bin zlibc zlib-gst ccache distcc gcc-multilib g++-multilib bin86 libtool
 
+### Download and update
 Then, we can start to build the OpenWRT system. To begin with, you must operate as a normal user: (**NOT ROOT**). First of all, use git to download the source code:
 
     $ git clone https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src.git
@@ -49,7 +51,7 @@ Update feeds of OpenWrt by the following commands:
 **NOTE** If you got error "bash: ./scripts/feeds: Permission denied" when running above commands, add exectuable to all .sh file and feeds by:
 
     $ find . -name "*.sh" -exec chmod +x {} \;
-    $ chmod +x scripts/feeds
+    $ chmod +x -R scripts
 
 **NOTE** If you got error:
     
@@ -57,6 +59,7 @@ Update feeds of OpenWrt by the following commands:
 
 you can ignore it, since it is caused by github and won't affect the functionality of the c code. 
 
+### Configure
 Now, you are ready to configure OpenWrt. You can use the pseudo-graphical configuration to choose which components to include in your system. Type the following command and enter the configuration mode:
 
     $ make menuconfig
@@ -88,6 +91,7 @@ You can accelerate the building process by selecting the target profile as your 
 
 Now, we only build the firmware for our own device. Exit and our configuration will be saved into .config file.
 
+### Compile
 Let's build this system by:
 
     $ make
