@@ -46,10 +46,16 @@ Update feeds of OpenWrt by the following commands:
     $ ./scripts/feeds update -a
     $ ./scripts/feeds install -a
 
-If you got error "bash: ./scripts/feeds: Permission denied" when running above commands, add exectuable to all .sh file and feeds by:
+**NOTE** If you got error "bash: ./scripts/feeds: Permission denied" when running above commands, add exectuable to all .sh file and feeds by:
 
     $ find . -name "*.sh" -exec chmod +x {} \;
     $ chmod +x scripts/feeds
+
+**NOTE** If you got error:
+    
+    fatal: No names found, cannot describe anything.
+
+you can ignore it, since it is caused by github and won't affect the functionality of the c code. 
 
 Now, you are ready to configure OpenWrt. You can use the pseudo-graphical configuration to choose which components to include in your system. Type the following command and enter the configuration mode:
 
