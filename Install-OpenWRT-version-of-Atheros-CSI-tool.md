@@ -59,7 +59,7 @@ The GUI is as shown in following figure
 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/menuconfig.png)
 
-**NOTE** Do remember to compile the sendData and recvCSI. To do that, enter the CSI configuration as following figure shows:
+**NOTE** Do remember to compile the sendData and recvCSI by entering the CSI configuration as following figure shows:
 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/makeCSI.png)
 
