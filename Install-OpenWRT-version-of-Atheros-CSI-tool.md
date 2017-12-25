@@ -59,7 +59,20 @@ The GUI is as shown in following figure
 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/menuconfig.png)
 
-You can use the default setting and Exit this configuration. We also want to note here that, in the default configuration, we select the target profile for all drivers (as shown by the following figure), which means that we will build the firmware for all devices (including your device and all other supported devices). 
+**NOTE** Do remember to compile the sendData and recvCSI. To do that, enter the CSI configuration as following figure shows:
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/makeCSI.png)
+
+Then select the recvCSI and sendData as built-in modules as following figure shows:
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/recvCSI.png)
+
+After selecting these two modules, the recvCSI and sendData is compiled and embedded into the system. You can call this two commands by typing:
+
+    $ recvCSI log.txt
+    $ sendData wlan0 xx:xx:xx:xx:xx:xx 10
+
+We also want to note here that, in the default configuration, we select the target profile for all drivers (as shown by the following figure), which means that we will build the firmware for all devices (including your device and all other supported devices). 
  
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/targetProfile.png)
 
