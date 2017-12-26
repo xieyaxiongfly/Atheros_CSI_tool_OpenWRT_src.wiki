@@ -81,7 +81,15 @@ After selecting these two modules, the recvCSI and sendData is compiled and embe
     $ recvCSI log.txt
     $ sendData wlan0 xx:xx:xx:xx:xx:xx 10
 
-We also want to note here that, in the default configuration, we select the target profile for all drivers (as shown by the following figure), which means that we will build the firmware for all devices (including your device and all other supported devices). 
+**NOTE** If you want to use the injector mode, please select the _lorcon_ as the built-in module. To select _lorcon_, please enter the Library section as following figure shows:
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/lib_make.png)
+
+and then find and select _loron_:
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/lorcon.png)
+
+**NOTE** We also want to note here that, in the default configuration, we select the target profile for all drivers (as shown by the following figure), which means that we will build the firmware for all devices (including your device and all other supported devices). 
  
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/targetProfile.png)
 
