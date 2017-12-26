@@ -3,7 +3,7 @@
         * [OpenWRT version](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src/wiki/Install-OpenWRT-version-of-Atheros-CSI-tool)
         * [Ubuntu version](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src/wiki/Install-Ubuntu-version-of-Atheros-CSI-tool)
     * Collect CSI 
-        * [AP-client mode](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src/wiki/Collect-CSI-with-AP-client-Mode)
+        * [AP-client mode](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src/wiki/Collect-CSI#ap-client-mode)
         * [Broadcast mode](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src/wiki/Collect-CSI-with-Broadcast-Mode)
         * [Monitor-Injection mode](https://github.com/xieyaxiongfly/Atheros_CSI_tool_OpenWRT_src/wiki/Collect-CSI-with-Monitor-Injector-Mode)
     * Interpret CSI
