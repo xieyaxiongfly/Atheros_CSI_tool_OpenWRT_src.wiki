@@ -10,7 +10,7 @@ We also confirmed that some versions of Atheros 802.11ac Wi-Fi SoC are also comp
 # Install OpenWRT
 
 ## Install from binary firmware
-To install OpenWRT on your device, you need the system firmware. The easiest way to obtain the firmware is to download from here. In this Github folder, you will find many firmware with different names. From this name you can tell which kind of hardware it should be installed on. Just find the one for your own device and download it. 
+To install OpenWRT on your device, you need the system firmware. The easiest way to obtain the firmware is to download from our [GitHub](https://github.com/xieyaxiongfly/OpenWRT_firmware). In this Github folder, you will find many firmware with different names. From this name you can tell which kind of hardware it should be installed on. Just find the one for your own device and download it. 
 
 More specifically, there are two firmware under one name:
 * xxxx-squashfs-factory.bin --- it is used when you want to upgrade from the origin system to OpenWRT for the first time.
