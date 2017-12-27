@@ -89,9 +89,20 @@ We can select AP we want to associate from the scan result.
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci6.png)
 
  ## Broadcast Mode
-
+In AP-Client Mode, when the AP talks, only one client can hear the packet and calculate CSI. In Broadcast Mode, when the AP talks all clients can overhear the packets transmitted by AP and calculate CSI simultaneously. The configuration of Broadcast Mode is the same with AP-Client Mode except that the MAC addresses of all clients are configured to be the same. Below is the detailed steps of setting up Broadcast Mode.
 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/BroadcastMode.png)
 
+First of all, set up an AP and associate all clients with the AP following the steps we have introduced above. Next, change the MAC address of clients:
+
+     $ ifconfig wlan0 down
+     $ ifconfig wlan0 hw ether 01:F0:A1:98:42:41
+     $ ifconfig wlan0 up
+
+Start the recvCSI at all clients. Send packets with sendData to the MAC address "01:F0:A1:98:42:41" at the AP. All clients will be able to collect CSI simultaneously. 
+
+
+
  ##  Injector Monitor Mode
+In all previous modes, we have classified the devices into AP and clients. We need to set up a network between AP clients by associating all clients with the AP we have set up. 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/InjectorMonitorMode.png)
