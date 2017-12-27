@@ -110,7 +110,7 @@ In all previous modes, we have classified the devices into AP and clients. We ne
 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/InjectorMonitorMode.png)
 
-To set up such a mode, we first need to unify the MAC addresses of all devices using the commands given above. For example, in above figure, we set the MAC address of all device to "01:F0:A1:98:42:41".
+To set up such a mode, we first need to unify the MAC addresses of all devices using the commands given above. For example, in above figure, we set the MAC addresses of all devices to "01:F0:A1:98:42:41".
 
 Next, remove the wlan0 interface and add monitor interface (sudo is needed on Ubuntu). 
 
