@@ -82,10 +82,11 @@ The clients must associate with the AP we have set up. On Ubuntu, we can use the
 
 On OpenWRT, we can use LuCI to associate AP. First of all, we can scan all channels and find the available APs:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci6.png)
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci5.png)
 
 We can select AP we want to associate from the scan result. 
 
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci6.png)
 
  ## Broadcast Mode
 
