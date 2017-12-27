@@ -67,7 +67,7 @@ After the connection is built, open your web browser and enter 192.168.1.1. The 
 
 Enter the wireless section. We can add a wireless interface for radio-0 as shown in the following figure.
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci2.png)
+![](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci2.png)
 
 We can then configure parameters of the AP we setup, including the channel, name, bandwidth and so on. 
  
@@ -75,7 +75,7 @@ We can then configure parameters of the AP we setup, including the channel, name
 
 After that, the AP is ready as demonstrated by following figure.
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci4.png)
+![](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci4.png)
 
 ### Associate with AP
 The clients must associate with the AP we have set up. On Ubuntu, we can use the network manager to associate with AP. The details are not covered here. 
@@ -104,5 +104,24 @@ Start the recvCSI at all clients. Send packets with sendData to the MAC address 
 
 
  ##  Injector Monitor Mode
-In all previous modes, we have classified the devices into AP and clients. We need to set up a network between AP clients by associating all clients with the AP we have set up. 
+In all previous modes, we have classified the devices into AP and clients. We need to set up a network between AP clients by associating all clients with the AP we have set up. In Injector Monitor Mode, we don't differentiate devices and we don't set up a wireless network between devices. One or many devices inject packets into the wireless media and other devices overhear the injected packets and calculate CSI of the packets.
+
+**NOTE** Currently, we support Injector mode on OpenWRT system. Injector on Ubuntu is still under test.
+
+To set up such a mode, we first need to unify the MAC addresses of all devices using the commands given above. 
+
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/InjectorMonitorMode.png)
+
+Next, remove the wlan0 interface and add monitor interface (sudo is needed on Ubuntu). 
+
+    $ iw phy phy0 interface add mon0 type monitor
+    $ iw dev wlan0 del
+    $ ifconfig mon0 up
+    $ iw dev mon0 set freq 2437
+
+Now, we have add a monitor interface "mon0" on every device and set their central frequency to 2437 (you can change this). Next, lets select one or many devices as the injector to inject packets. On OpenWRT, inject packet by：
+
+    $ injector -i mon0 -c 6HT20 -m 0 -n 100 -d 1000
+
+Here, "-i" means the interface; "-c" means channel and "6HT20" means channel 6 with HT20 mode; -m means modulation index; -n means the number of packet we are going to transmit; "-d" means the delay between packets in _ms_.
+
