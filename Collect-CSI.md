@@ -77,6 +77,16 @@ After that, the AP is ready as demonstrated by following figure.
 
 ![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci4.png)
 
+### Associate with AP
+The clients must associate with the AP we have set up. On Ubuntu, we can use the network manager to associate with AP. The details are not covered here. 
+
+On OpenWRT, we can use LuCI to associate AP. First of all, we can scan all channels and find the available APs:
+
+![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci6.png)
+
+We can select AP we want to associate from the scan result. 
+
+
  ## Broadcast Mode
 
 
