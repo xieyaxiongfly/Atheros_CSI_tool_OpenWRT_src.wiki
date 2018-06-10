@@ -5,7 +5,7 @@ The sender and receiver can be configured to work in three different modes. Deta
 ##  AP-Client Mode
 We can know from the name that the sender and receiver are configured to work in AP mode and Client mode. The following figure demonstrates a Wi-Fi network with one AP and multiple Clients. The AP can only talk with one client at a time. The sender can be either the AP or the client. 
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/APClientMode.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/APClientMode.png)
 
 From above figure, we could see that the AP or client can be a Wi-Fi router with OpenWRT system or Desktops with Ubuntu. Setting up an AP on Ubuntu and OpenWRT is different.
 
@@ -59,39 +59,39 @@ Run it to start the Hostapd.
 ### Set up AP on OpenWRT
 Setting up AP on OpenWRT is much easier since Wi-Fi routers is natually an AP!! We can use [LuCI](http://luci.subsignal.org/trac) to set the AP. First, connect your Laptop or PC as follows:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/RouterConnect.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/RouterConnect.png)
 
 After the connection is built, open your web browser and enter 192.168.1.1. The LuCI should look like:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci1.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/luci1.png)
 
 Enter the wireless section. We can add a wireless interface for radio-0 as shown in the following figure.
 
-![](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci2.png)
+![](http://wands.sg/AtherosCSI/images/luci2.png)
 
 We can then configure parameters of the AP we setup, including the channel, name, bandwidth and so on. 
  
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci3.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/luci3.png)
 
 After that, the AP is ready as demonstrated by following figure.
 
-![](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci4.png)
+![](http://wands.sg/AtherosCSI/images/luci4.png)
 
 ### Associate with AP
 The clients must associate with the AP we have set up. On Ubuntu, we can use the network manager to associate with AP. The details are not covered here. 
 
 On OpenWRT, we can use LuCI to associate AP. First of all, we can scan all channels and find the available APs:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci5.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/luci5.png)
 
 We can select AP we want to associate from the scan result. 
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/luci6.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/luci6.png)
 
  ## Broadcast Mode
 In AP-Client Mode, when the AP talks, only one client can hear the packet and calculate CSI. In Broadcast Mode, when the AP talks all clients can overhear the packets transmitted by AP and calculate CSI simultaneously. The configuration of Broadcast Mode is the same with AP-Client Mode except that the MAC addresses of all clients are configured to be the same. Below is the detailed steps of setting up Broadcast Mode.
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/BroadcastMode.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/BroadcastMode.png)
 
 First of all, set up an AP and associate all clients with the AP following the steps we have introduced above. Next, change the MAC address of clients:
 
@@ -108,7 +108,7 @@ In all previous modes, we have classified the devices into AP and clients. We ne
 
 **NOTE** Currently, we support Injector mode on OpenWRT system. Injector on Ubuntu is still under test.
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/InjectorMonitorMode.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/InjectorMonitorMode.png)
 
 To set up such a mode, we first need to unify the MAC addresses of all devices using the commands given above. For example, in above figure, we set the MAC addresses of all devices to "01:F0:A1:98:42:41".
 
