@@ -66,15 +66,15 @@ Now, you are ready to configure OpenWrt. You can use the pseudo-graphical config
 
 The GUI is as shown in following figure
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/menuconfig.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/menuconfig.png)
 
 **NOTE** Do remember to compile the sendData and recvCSI by entering the CSI configuration as following figure shows:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/makeCSI.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/makeCSI.png)
 
 Then select the recvCSI and sendData as built-in modules as following figure shows:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/recvCSI.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/recvCSI.png)
 
 After selecting these two modules, the recvCSI and sendData is compiled and embedded into the system. You can call this two commands by typing:
 
@@ -83,19 +83,19 @@ After selecting these two modules, the recvCSI and sendData is compiled and embe
 
 **NOTE** If you want to use the injector mode, please select the _lorcon_ as the built-in module. To select _lorcon_, please enter the Library section as following figure shows:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/lib_make.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/lib_make.png)
 
 and then find and select _loron_:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/lorcon.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/lorcon.png)
 
 **NOTE** We also want to note here that, in the default configuration, we select the target profile for all drivers (as shown by the following figure), which means that we will build the firmware for all devices (including your device and all other supported devices). 
  
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/targetProfile.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/targetProfile.png)
 
 You can accelerate the building process by selecting the target profile as your device. For example, I am using TP-Link 4300, then my configuration will be as follows:
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/targetProfile1.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/targetProfile1.png)
 
 Now, we only build the firmware for our own device. Exit and our configuration will be saved into .config file.
 
@@ -116,7 +116,7 @@ The final step is to follow the aforementioned steps to flash our compiled firmw
 
 This kernel module “ar9003_csi” is crucial for CSI collection because it helps create CSI-detectable packets on the transmitter, and obtain CSI data on the receiver. If you get the message like this: 
 
-![Menuconfig1](http://pdcc.ntu.edu.sg/wands/Atheros/images/CSI_module.png)
+![Menuconfig1](http://wands.sg/AtherosCSI/images/CSI_module.png)
 
 Congratulations! Now you have got the CSI-available version of OpenWrt.
 
